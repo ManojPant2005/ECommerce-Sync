@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "VinCumin Shop"
+version = "1.0.0"
+id = "artifacts/vincumin-shop"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21382
+
+[services.development]
+run = "pnpm --filter @workspace/vincumin-shop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vincumin-shop", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/vincumin-shop/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21382"
+BASE_PATH = "/"
